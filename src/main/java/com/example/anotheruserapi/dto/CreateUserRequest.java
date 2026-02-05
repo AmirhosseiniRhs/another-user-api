@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.Set;
+
 @Getter
 @Setter
 public class CreateUserRequest {
@@ -15,4 +17,6 @@ public class CreateUserRequest {
 
     @NotBlank
     private String name;
+
+    private Set<String> roles;
 }

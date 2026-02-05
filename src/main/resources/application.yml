@@ -1,7 +1,11 @@
 spring:
-data:
-mongodb:
-uri: mongodb://localhost:27017/userdb
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI}
 
 server:
-port: 8080
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 3600000

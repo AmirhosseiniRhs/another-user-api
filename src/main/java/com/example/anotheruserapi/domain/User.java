@@ -1,9 +1,6 @@
 package com.example.anotheruserapi.domain;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -16,6 +13,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Data
 public class User {
 
     @Id
@@ -26,7 +24,10 @@ public class User {
 
     private String name;
 
+    private String password;
+
     private Set<String> roles;
 
     private Instant createdAt;
+    private Instant updatedAt;
 }

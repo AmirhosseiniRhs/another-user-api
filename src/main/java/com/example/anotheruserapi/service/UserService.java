@@ -2,6 +2,7 @@ package com.example.anotheruserapi.service;
 
 import com.example.anotheruserapi.domain.User;
 import com.example.anotheruserapi.dto.CreateUserRequest;
+import com.example.anotheruserapi.dto.UpdateUserRequest;
 import com.example.anotheruserapi.dto.UserResponse;
 import com.example.anotheruserapi.mapper.UserMapper;
 import com.example.anotheruserapi.repository.UserRepository;
@@ -48,4 +49,27 @@ public class UserService {
         return userRepository.findAll(pageable)
                 .map(userMapper::toResponse);
     }
+
+    public UserResponse updateUser(String id, UpdateUserRequest request) {
+
+            User user = userRepository.findById(id)
+                    .orElseThrow(() -> new NoSuchElementException("User not found"));
+
+            userMapper.updateUser(request, user);
+            user.setUpdatedAt(Instant.now());
+
+            return userMapper.toResponse(userRepository.save(user));
+        }
+    public void deleteUser(String id) {
+
+        if (!userRepository.existsById(id)) {
+            throw new NoSuchElementException("User not found");
+        }
+
+        userRepository.deleteById(id);
+    }
+
+
+
 }
+
